@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espero te guste :D💙</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+      min-height: 100dvh;
+      background: linear-gradient(155deg, #e8f3ff 0%, #cfe4ff 48%, #eef6ff 100%);
+      color: #1f334d;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 36px 18px 28px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo animado suave */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-item {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0.32;
+      animation: floatUp var(--dur) linear infinite;
+      animation-delay: var(--delay);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.35; }
+      85% { opacity: 0.35; }
+      100% { transform: translateY(-115vh) rotate(22deg); opacity: 0; }
+    }
+
+    /* Tarjeta principal */
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid #b8d8ff;
+      border-radius: 28px;
+      padding: 40px 24px 28px;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(59, 114, 184, 0.16);
+      transition: all 0.35s ease;
+    }
+
+    /* Lazo estilo Hello Kitty en tonos azules */
+    .kitty-bow {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 44px;
+      filter: drop-shadow(0 4px 8px rgba(59, 130, 246, 0.28));
+    }
+
+    /* Reproductor de música local */
+    .music-bar {
+      margin-bottom: 20px;
+      background: #f2f8ff;
+      border: 1px solid #cce2ff;
+      border-radius: 16px;
+      padding: 10px 12px;
+    }
+
+    .music-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #2f66a8;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .audio-player {
+      width: 100%;
+      height: 40px;
+      outline: none;
+    }
+
+    .step {
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .icon {
+      font-size: 44px;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: gentleBounce 3s ease-in-out infinite;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #215596;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #364f6b;
+      margin-bottom: 18px;
+    }
+
+    .counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #215596;
+      background: #e3f0ff;
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    /* Caja de gustos con imagen completa sin recortar */
+    .like-box {
+      background: #f8fbff;
+      border: 1.5px dashed #9bc5f8;
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin: 6px 0 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .like-img-wrap {
+      width: 100%;
+      max-width: 280px;
+      height: 210px;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      padding: 6px;
+      background: #e6f2ff;
+      border: 2px solid #d0e5ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .like-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .like-emoji-fallback {
+      font-size: 3rem;
+      display: none;
+    }
+
+    .like-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #215596;
+      margin-bottom: 6px;
+    }
+
+    .like-text {
+      font-size: 0.95rem;
+      color: #364f6b;
+      margin-bottom: 0;
+    }
+
+    /* Carta personalizable */
+    .letter {
+      text-align: left;
+      background: #fdfeff;
+      border: 1.5px solid #c5defc;
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin: 12px 0 20px;
+      box-shadow: inset 0 0 18px rgba(155, 197, 248, 0.16);
+    }
+
+    .letter p {
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+      color: #2b4159;
+    }
+
+    .signature {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      color: #215596;
+      text-align: right;
+      margin-top: 8px;
+      margin-bottom: 0 !important;
+    }
+
+    /* Botones */
+    .btn {
+      background: linear-gradient(135deg, #3b82f6, #60a5fa);
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      padding: 13px 26px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 18px rgba(59, 130, 246, 0.28);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      background: #eef6ff;
+      color: #215596;
+      border: 1.5px solid #9bc5f8;
+      box-shadow: none;
+      padding: 12px 18px;
+    }
+
+    .btn-secondary:hover {
+      background: #dcecff;
+      box-shadow: none;
+    }
+
+    .hug-msg {
+      margin-top: 14px;
+      font-size: 0.93rem;
+      color: #215596;
+      min-height: 24px;
+      font-weight: 600;
+    }
+
+    /* Partículas del botón final */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 24px;
+      z-index: 10;
+      animation: rise 1.8s ease-out forwards;
+    }
+
+    @keyframes rise {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-170px) scale(1.35); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-bg" id="floating-bg"></div>
+
+  <main class="card">
+    <!-- Lazo estilo Hello Kitty en azul -->
+    <svg class="kitty-bow" viewBox="0 0 100 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="26" cy="32" rx="22" ry="18" fill="#4f94f0" stroke="#2563c2" stroke-width="3"/>
+      <ellipse cx="74" cy="32" rx="22" ry="18" fill="#4f94f0" stroke="#2563c2" stroke-width="3"/>
+      <circle cx="28" cy="32" r="7" fill="#9bc5ff"/>
+      <circle cx="72" cy="32" r="7" fill="#9bc5ff"/>
+      <circle cx="50" cy="32" r="12" fill="#6aa8ff" stroke="#2563c2" stroke-width="3"/>
+    </svg>
+
+    <!-- Reproductor de audio local (canción completa y en loop) -->
+    <div class="music-bar">
+      <div class="music-label">🎧 Dale play mientras lees </div>
+      <audio class="audio-player" controls loop>
+        <source src="assets/cancion.mp3" type="audio/mpeg">
+        Tu navegador no soporta el reproductor de audio.
+      </audio>
+    </div>
+
+    <!-- PASO 1: Bienvenida -->
+    <section class="step active" id="step-1">
+      <div class="icon">💙</div>
+      <h1 id="saludo">Hola...</h1>
+      <p id="texto-bienvenida"></p>
+      <button class="btn" onclick="irAPaso(2)">Abrir detalle ✨</button>
+    </section>
+
+    <!-- PASO 2: Sus cosas favoritas con fotos -->
+    <section class="step" id="step-2">
+      <div class="counter" id="contador">1 de 5</div>
+      <h1>Pequeñas cosas bonitas</h1>
+
+      <div class="like-box" id="like-box">
+        <div class="like-img-wrap">
+          <img id="like-img" class="like-img" src="" alt="Imagen" />
+          <div id="like-emoji-fallback" class="like-emoji-fallback">💙</div>
+        </div>
+        <div class="like-title" id="like-title"></div>
+        <p class="like-text" id="like-text"></p>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-atras" onclick="anteriorGusto()" style="display:none;">←</button>
+        <button class="btn" id="btn-siguiente" onclick="siguienteGusto()">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- PASO 3: Tu mensaje personal -->
+    <section class="step" id="step-3">
+      <div class="icon">🌻</div>
+      <h1 id="titulo-carta">Para ti</h1>
+      <div class="letter" id="carta"></div>
+      <button class="btn" onclick="enviarRamo(event)">Recibir flores y abrazo 🌷🫂</button>
+      <div class="hug-msg" id="hug-msg"></div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // ✏️ ZONA FÁCIL DE EDITAR
+    // =========================================================================
+
+    const NOMBRE_AMIGA = "Fernanda";
+
+    const TEXTO_BIENVENIDA = "Hice este pequeño rincón para ti porque sé que hoy no está siendo un día fácil. Ahora reproduce un rato la cancion que escogi y tómate un minutito para verlo.";
+
+    const TITULO_CARTA = "Solo quería decirte...";
+
+    // 👇 ESCRIBE AQUÍ TU MENSAJE DE ÁNIMO (cada línea es un párrafo) 👇
+    const TU_MENSAJE = [
+      "Aunque hoy tal vez no haya empezado muy bien tu dia queria darte esta sorpresa a ver si lo podia mejorar si quiera un poco:).",
+      "Ojalà todo pueda mejorar a partir de ahora, aun tienes cosas/examenes por hacer y te mantendra ocupada o estresada pero quiero que sepas que en algun momento acabara todo ese estres y estaras mucho mejor",
+      "Espero te haya gustado esta pequeña sorpresa jeje. Te estimo Fer <3"
+    ];
+
+    const TU_FIRMA = "— Con mucho cariño, Jair";
+
+    const COSAS_QUE_LE_GUSTAN = [
+      {
+        imagen: "assets/hello_kitty.png",
+        emoji: "🎀",
+        titulo: "Tu lado Hello Kitty",
+        texto: "Un pequeño recordatorio de lo mucho que te gusta darte un respiro, ponerte cómoda y rodearte de cosas lindas que te hagan sentir en paz."
+      },
+      {
+        imagen: "assets/louis_tomlinson.png",
+        emoji: "🎧",
+        titulo: "Un rato con tu esposo jeje",
+        texto: "Pon tus canciones favoritas de Louis en tus audífonos, sube el volumen y desconecta del mundo un momento. En lo personal a mi me gusto mucho esta :p"
+      },
+      {
+        imagen: "assets/flores.png",
+        emoji: "🌷🌼🌻",
+        titulo: "Tu ramo favorito, creo",
+        texto: "Tulipanes, margaritas y girasoles para hoy, porque hasta los días grises se ven un poquito mejor con flores."
+      },
+      {
+        imagen: "assets/gato_negro.png",
+        emoji: "🐈‍⬛",
+        titulo: "Tu futuro gatito negro",
+        texto: "Piensa en ese michi negro que pronto vas a adoptar, en el nombre que le vas a poner y en toda la compañía bonita que te va a dar!!."
+      },
+      {
+        imagen: "assets/anne.png",
+        emoji: "👒",
+        titulo: "Anne with an E",
+        texto: "Que buena serie que es esta, no se porque pero Anne me recuerda un poco a ti. (Y sí aun sigo viéndola por ti; todavía no la termino, pero la verdad va bastante bien)."
+      }
+    ];
+    // =========================================================================
+    // 👆 FIN DE LA ZONA DE EDICIÓN 👆
+    // =========================================================================
+
+    document.getElementById("saludo").textContent = `Hola, ${NOMBRE_AMIGA} 💙`;
+    document.getElementById("texto-bienvenida").textContent = TEXTO_BIENVENIDA;
+    document.getElementById("titulo-carta").textContent = TITULO_CARTA;
+
+    const cartaEl = document.getElementById("carta");
+    TU_MENSAJE.forEach(parrafo => {
+      const p = document.createElement("p");
+      p.textContent = parrafo;
+      cartaEl.appendChild(p);
+    });
+
+    if (TU_FIRMA.trim() !== "") {
+      const firma = document.createElement("p");
+      firma.className = "signature";
+      firma.textContent = TU_FIRMA;
+      cartaEl.appendChild(firma);
+    }
+
+    const bgContainer = document.getElementById("floating-bg");
+    const bgEmojis = ["💙", "🌷", "🌼", "🌻", "✨", "🐾"];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement("div");
+      el.className = "bg-item";
+      el.textContent = bgEmojis[i % bgEmojis.length];
+      el.style.left = `${Math.random() * 95}%`;
+      el.style.fontSize = `${Math.random() * 14 + 18}px`;
+      el.style.setProperty("--dur", `${Math.random() * 8 + 10}s`);
+      el.style.setProperty("--delay", `-${Math.random() * 14}s`);
+      bgContainer.appendChild(el);
+    }
+
+    function irAPaso(num) {
+      document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+      document.getElementById(`step-${num}`).classList.add("active");
+      if (num === 2) mostrarGusto(0);
+    }
+
+    let indiceGusto = 0;
+    const imgEl = document.getElementById("like-img");
+    const fallbackEl = document.getElementById("like-emoji-fallback");
+
+    imgEl.onerror = () => {
+      imgEl.style.display = "none";
+      fallbackEl.style.display = "block";
+    };
+
+    function mostrarGusto(i) {
+      const item = COSAS_QUE_LE_GUSTAN[i];
+      fallbackEl.textContent = item.emoji;
+      fallbackEl.style.display = "none";
+      imgEl.style.display = "block";
+      imgEl.src = item.imagen;
+      imgEl.alt = item.titulo;
+
+      document.getElementById("like-title").textContent = item.titulo;
+      document.getElementById("like-text").textContent = item.texto;
+      document.getElementById("contador").textContent = `${i + 1} de ${COSAS_QUE_LE_GUSTAN.length}`;
+
+      document.getElementById("btn-atras").style.display = i > 0 ? "inline-block" : "none";
+      const btnSig = document.getElementById("btn-siguiente");
+      btnSig.textContent = i === COSAS_QUE_LE_GUSTAN.length - 1 ? "Leer mi mensaje 💌" : "Siguiente →";
+    }
+
+    function cambiarTarjeta(nuevoIndice) {
+      const box = document.getElementById("like-box");
+      box.style.opacity = "0";
+      box.style.transform = "scale(0.96)";
+      setTimeout(() => {
+        indiceGusto = nuevoIndice;
+        mostrarGusto(indiceGusto);
+        box.style.opacity = "1";
+        box.style.transform = "scale(1)";
+      }, 160);
+    }
+
+    function siguienteGusto() {
+      if (indiceGusto < COSAS_QUE_LE_GUSTAN.length - 1) {
+        cambiarTarjeta(indiceGusto + 1);
+      } else {
+        irAPaso(3);
+      }
+    }
+
+    function anteriorGusto() {
+      if (indiceGusto > 0) {
+        cambiarTarjeta(indiceGusto - 1);
+      }
+    }
+
+    let abrazos = 0;
+    function enviarRamo(e) {
+      abrazos++;
+      const emojis = ["💙", "🌷", "🌼", "🌻", "🐈‍⬛", "✨", "🫂"];
+      for (let i = 0; i < 10; i++) {
+        const p = document.createElement("div");
+        p.className = "particle";
+        p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        p.style.left = `${e.clientX + (Math.random() * 140 - 70)}px`;
+        p.style.top = `${e.clientY - 10}px`;
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1800);
+      }
+
+      const msg = document.getElementById("hug-msg");
+      msg.textContent = abrazos === 1
+        ? "Ramo y abrazo enviados. Todo va a estar bien 🌻💙"
+        : `Llevas ${abrazos} ramos y abrazos virtuales (y te debo los de verdad) 🌷🫂`;
+    }
+  </script>
+</body>
+</html>
